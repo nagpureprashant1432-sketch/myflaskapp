@@ -1,0 +1,3364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Raj Photography</title>
+
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ===== GLOBAL ===== */
+html, body {
+    margin: 0;
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+    background: #f5f1eb;
+    overflow-x: hidden;
+}
+
+/* ===== MENU BAR WITH WATERCOLOUR ===== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    padding: 10px 30px;
+    backdrop-filter: blur(6px);  
+    -webkit-backdrop-filter: blur(6px);
+    background: rgba(0, 0, 0, 0.35);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    justify-content: flex-start;
+}
+
+/* Logo inside navbar */
+.navbar .logo-navbar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+/* Menu items */
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar ul li {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+}
+
+.navbar ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 18px;
+    transition: color 0.3s;
+}
+
+.navbar ul li a:hover {
+    color:#f2d6b3;   
+}
+
+/* ===== HERO EDIT (PENCIL) ICON ===== */
+.hero-edit-btn {
+    position: absolute;
+    top: 90px;              /* Below navbar */
+    right: 30px;
+    z-index: 5;             /* Above overlay & slider */
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: transform 0.2s ease, background 0.3s;
+}
+
+.hero-edit-btn:hover {
+    transform: scale(1.1);
+    background: rgba(0,0,0,0.7);
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    padding-top: 70px; /* space for navbar */
+}
+
+.content a {
+    pointer-events: auto;
+    position: relative;
+    z-index: 11;
+}
+
+/* ===== OVERLAY ===== */
+.overlay {
+    position: absolute;
+    inset: 20px;
+    background: rgba(0,0,0,0.5);
+    z-index: 2;
+    margin-top: 50px;
+
+}
+
+
+/* ===== SLIDER ===== */
+.slider {
+    position: absolute;
+    inset: 20px;
+    z-index: 1;
+    margin-top: 50px;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+/* ===== HERO CONTENT ===== */
+.content {
+    position: relative;
+    z-index: 3;
+    height: calc(100% - 60px); /* reduce height for navbar */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    pointer-events: none;
+}
+
+/* ===== MAIN TITLE ===== */
+.content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 90px;
+    color: #ffd700;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 12px rgba(0,0,0,0.7);
+}
+
+/* ===== SLOGAN / SUBTITLE ===== */
+.content p {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: 32px;
+    color: #ffffff;
+    margin-bottom: 12px;
+    letter-spacing: 1.5px;
+    font-style: italic;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+}
+
+/* ===== ADDRESS / LINK ===== */
+.content a {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    color: #ffffff;
+    font-size: 20px;
+    text-decoration: none;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.content a span.icon {
+    font-size: 22px;
+    color: #ffd700;
+}
+
+/* ===== BUTTON EXAMPLE ===== */
+.button {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    background-color: #ffd700;
+    color: #000;
+    padding: 12px 28px;
+    border: none;
+    cursor: pointer;
+    margin-top: 15px;
+    text-decoration: none;
+}
+
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .navbar ul { gap: 20px; }
+    .navbar ul li a { font-size: 16px; }
+    .content h1 { font-size: 55px; }
+    .content p { font-size: 22px; }
+    .content a { font-size: 18px; }
+    .button { padding: 10px 20px; font-size: 16px; }
+}
+
+@media (max-width: 480px) {
+    .navbar ul { gap: 15px; }
+    .navbar ul li a { font-size: 14px; }
+    .content h1 { font-size: 45px; }
+    .content p { font-size: 20px; }
+    .content a { font-size: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== MENU BAR WITH LOGO ===== -->
+<nav class="navbar">
+    {% if logo %}
+    <img src="{{ url_for('uploaded_files', filename=logo) }}"
+         class="logo-navbar"
+         id="navbarLogo"
+         alt="Logo">
+    {% endif %} 
+
+    <ul>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#post">Post</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#support">Help & Support</a></li>
+    </ul>
+    
+</nav>
+
+<div class="hero">
+    <button class="hero-edit-btn" title="Edit Slider">✏️</button>
+    <div class="overlay"></div>
+
+    <!-- SLIDER IMAGES -->
+    <div class="slider">
+        {% for p in photos %}
+        <img src="{{ url_for('uploaded_files', filename=p['image']) }}" class="slide" alt="Photo {{ loop.index }}">
+        {% endfor %}
+    </div>
+
+    <!-- HERO CONTENT -->
+    <div class="content">
+        <h1>{{ hero.title }}</h1>
+        <p>{{ hero.slogan }}</p>
+        <a href="{{ hero.address_link }}" target="_blank">
+            <span class="icon">📍</span>
+            {{ hero.address_text }}
+        </a>
+        <!-- Optional button -->
+        <!-- <a href="#" class="button">Book Now</a> -->
+    </div>
+</div>
+
+<!-- ===== SLIDER JS ===== -->
+<script>
+let slides = document.querySelectorAll('.slide');
+let current = 0;
+
+function showSlide(index) {
+    slides.forEach((s, i) => {
+        s.classList.remove('active');
+        if(i === index) s.classList.add('active');
+    });
+}
+
+function nextSlide() {
+    current = (current + 1) % slides.length;
+    showSlide(current);
+}
+
+// Initial display
+showSlide(current);
+
+// Change every 2 seconds
+setInterval(nextSlide, 2000);
+</script>
+
+<style>
+/* ===== LOGO MENU ===== */
+.logo-menu {
+    display: none;
+    position: fixed;
+    top: 70px;
+    left: 20px;
+    z-index: 9999;
+}
+
+.logo-menu-box {
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.logo-menu-box button {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+/* ===== POPUP BACKGROUND ===== */
+.logo-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== FULLSCREEN LOGO IMAGE ===== */
+.full-logo {
+    max-width: 80%;
+    max-height: 80%;
+}
+
+/* ===== CLOSE BUTTON FOR VIEW LOGO (TOP RIGHT OF SCREEN) ===== */
+.close-btn-view {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 42px;
+    color: white;
+    cursor: pointer;
+    z-index: 10001;
+}
+
+/* ===== UPLOAD BOX ===== */
+.upload-box {
+    position: relative; /* Needed so close button stays inside */
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 280px;
+}
+
+/* ===== CLOSE BUTTON INSIDE UPLOAD BOX (BLACK) ===== */
+.close-btn-upload {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-size: 22px;
+    color: black;
+    cursor: pointer;
+}
+</style>
+
+<!-- LOGO OPTIONS MENU -->
+<div id="logoMenu" class="logo-menu">
+    <div class="logo-menu-box">
+        <button onclick="openViewLogo()">View Logo</button>
+        <button onclick="openChangeLogo()">Change Logo</button>
+    </div>
+</div>
+
+<!-- VIEW LOGO POPUP (Fullscreen) -->
+<div id="viewLogoPopup" class="logo-popup">
+    <span class="close-btn-view" onclick="closeViewLogo()">&times;</span>
+    <img src="{{ url_for('uploaded_files', filename=logo) }}" class="full-logo">
+</div>
+
+<!-- CHANGE LOGO POPUP (Upload Box with inside close button) -->
+<div id="changeLogoPopup" class="logo-popup">
+    <div class="upload-box">
+        <span class="close-btn-upload" onclick="closeChangeLogo()">&times;</span>
+
+        <input type="file" id="logoFile"><br><br>
+        <button onclick="uploadLogo()">Upload Logo</button>
+        <p id="uploadStatus"></p>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const navbarLogo = document.getElementById("navbarLogo");
+    const logoMenu = document.getElementById("logoMenu");
+    const viewPopup = document.getElementById("viewLogoPopup");
+    const changePopup = document.getElementById("changeLogoPopup");
+
+    /* ===== TOGGLE LOGO MENU ===== */
+    navbarLogo.addEventListener("click", function (e) {
+        e.stopPropagation();
+        logoMenu.style.display = logoMenu.style.display === "block" ? "none" : "block";
+    });
+
+    /* ===== CLOSE MENU WHEN CLICKING OUTSIDE ===== */
+    document.addEventListener("click", function (e) {
+        if (!logoMenu.contains(e.target) && e.target !== navbarLogo) {
+            logoMenu.style.display = "none";
+        }
+    });
+
+    /* ===== OPEN / CLOSE VIEW POPUP ===== */
+    window.openViewLogo = function () {
+        logoMenu.style.display = "none";
+        viewPopup.style.display = "flex";
+    };
+
+    window.closeViewLogo = function () {
+        viewPopup.style.display = "none";
+    };
+
+    /* ===== OPEN / CLOSE CHANGE POPUP ===== */
+    window.openChangeLogo = function () {
+        logoMenu.style.display = "none";
+        changePopup.style.display = "flex";
+    };
+
+    window.closeChangeLogo = function () {
+        changePopup.style.display = "none";
+    };
+
+    /* ===== ESC KEY CLOSES POPUPS ===== */
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+            viewPopup.style.display = "none";
+            changePopup.style.display = "none";
+            logoMenu.style.display = "none";
+        }
+    });
+
+    /* ===== LOGO UPLOAD ===== */
+    window.uploadLogo = function () {
+        const fileInput = document.getElementById("logoFile");
+        const file = fileInput.files[0];
+        const statusText = document.getElementById("uploadStatus");
+
+        if (!file) {
+            alert("Please select a file");
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("logo", file);
+
+        statusText.innerText = "Uploading...";
+
+        fetch("/upload-logo", {
+            method: "POST",
+            body: formData
+        })
+        .then(res => res.json())
+        .then(data => {
+            statusText.innerText = data.message;
+            if (data.status === "success") {
+                setTimeout(() => location.reload(), 1000);
+            }
+        })
+        .catch(() => {
+            statusText.innerText = "Upload failed. Try again.";
+        });
+    };
+
+});
+</script>
+
+<style>
+.hero-manager {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+/* POPUP BOX */
+.hero-manager-box {
+    background: #fff;
+    width: 95%;
+    max-width: 1100px;
+    height: 90vh;                 /* LIMIT HEIGHT */
+    overflow-y: auto;             /* ENABLE SCROLL */
+    padding: 25px;
+    border-radius: 10px;
+    position: relative;
+    text-align: left;             /* LEFT ALIGN ALL TEXT */
+}
+
+/* HEADINGS */
+.hero-manager-box h2 {
+    margin: 10px 0 10px 0;
+    text-align: left;
+}
+
+/* PHOTO GRID */
+.hero-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.hero-photo-card {
+    border: 1px solid #ccc;
+    padding: 8px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.hero-photo-card img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.hero-photo-card button {
+    margin-top: 6px;
+    padding: 5px 8px;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.view-photo-btn { background: #333; color: #fff; }
+.change-photo-btn { background: #ffd700; }
+
+/* HERO DETAILS */
+.hero-details-form {
+    margin-top: 20px;
+}
+
+.hero-details-form label {
+    display: block;
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+.hero-input {
+    width: 100%;
+    padding: 8px 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* SAVE BUTTON */
+.save-hero-btn {
+    margin-top: 25px;
+    padding: 12px;
+    width: 100%;
+    background: green;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* CLOSE BUTTONS */
+.close-hero-manager, .close-full-view {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* FULL VIEW */
+.full-view-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+}
+
+.full-view-popup img {
+    max-width: 90%;
+    max-height: 90%;
+}
+</style>
+
+<!-- HERO PHOTO MANAGER POPUP -->
+<div id="heroManager" class="hero-manager">
+  <div class="hero-manager-box">
+
+    <span class="close-hero-manager">&times;</span>
+
+    <h2>Hero Photos</h2>
+    <div id="heroPhotoGrid" class="hero-photo-grid"></div>
+
+    <h2 style="margin-top:25px;">Hero Details</h2>
+
+    <div class="hero-details-form">
+        <label>Title</label>
+        <input type="text" id="heroTitle" class="hero-input">
+
+        <label>Slogan</label>
+        <textarea id="heroSlogan" class="hero-input" rows="2"></textarea>
+
+        <label>Address Text</label>
+        <input type="text" id="heroAddressText" class="hero-input">
+
+        <label>Google Map Link</label>
+        <input type="text" id="heroAddressLink" class="hero-input">
+    </div>
+
+    <button id="saveHeroPhotos" class="save-hero-btn">Save Changes</button>
+  </div>
+</div>
+
+<!-- FULL IMAGE VIEW -->
+<div id="fullViewPopup" class="full-view-popup">
+  <span class="close-full-view">&times;</span>
+  <img id="fullViewImg">
+</div>
+
+
+<script>
+const heroEditBtn = document.querySelector(".hero-edit-btn");
+const heroManager = document.getElementById("heroManager");
+const heroGrid = document.getElementById("heroPhotoGrid");
+const closeHeroManager = document.querySelector(".close-hero-manager");
+const saveHeroBtn = document.getElementById("saveHeroPhotos");
+
+const fullViewPopup = document.getElementById("fullViewPopup");
+const fullViewImg = document.getElementById("fullViewImg");
+const closeFullView = document.querySelector(".close-full-view");
+
+const heroTitle = document.getElementById("heroTitle");
+const heroSlogan = document.getElementById("heroSlogan");
+const heroAddressText = document.getElementById("heroAddressText");
+const heroAddressLink = document.getElementById("heroAddressLink");
+
+let changedImages = {};
+
+heroEditBtn.onclick = () => {
+    heroManager.style.display = "flex";
+    loadHeroPhotos();
+    loadHeroDetails();
+};
+
+closeHeroManager.onclick = () => heroManager.style.display = "none";
+closeFullView.onclick = () => fullViewPopup.style.display = "none";
+
+function loadHeroPhotos(){
+    fetch("/admin/hero-photos")
+    .then(res => res.json())
+    .then(data => {
+        heroGrid.innerHTML = "";
+        data.forEach(photo => {
+            const card = document.createElement("div");
+            card.className = "hero-photo-card";
+
+            card.innerHTML = `
+                <img src="/uploads/${photo.image}">
+                <button class="view-photo-btn">View</button>
+                <button class="change-photo-btn">Change</button>
+                <input type="file" accept="image/*" hidden>
+            `;
+
+            const viewBtn = card.querySelector(".view-photo-btn");
+            const changeBtn = card.querySelector(".change-photo-btn");
+            const fileInput = card.querySelector("input");
+
+            viewBtn.onclick = () => {
+                fullViewImg.src = `/uploads/${photo.image}`;
+                fullViewPopup.style.display = "flex";
+            };
+
+            changeBtn.onclick = () => fileInput.click();
+
+            fileInput.onchange = e => {
+                const file = e.target.files[0];
+                if(file){
+                    const reader = new FileReader();
+                    reader.onload = ev => card.querySelector("img").src = ev.target.result;
+                    reader.readAsDataURL(file);
+                    changedImages[photo.id] = file;
+                }
+            };
+
+            heroGrid.appendChild(card);
+        });
+    });
+}
+
+function loadHeroDetails(){
+    fetch("/admin/get-hero-details")
+    .then(res => res.json())
+    .then(data => {
+        if(data.status === "success"){
+            heroTitle.value = data.data.title || "";
+            heroSlogan.value = data.data.slogan || "";
+            heroAddressText.value = data.data.address_text || "";
+            heroAddressLink.value = data.data.address_link || "";
+        }
+    });
+}
+
+saveHeroBtn.onclick = async () => {
+    for (const [id, file] of Object.entries(changedImages)) {
+        const fd = new FormData();
+        fd.append("photo", file);
+        await fetch(`/admin/replace-hero-photo/${id}`, { method: "POST", body: fd });
+    }
+
+    await fetch("/admin/update-hero-details", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            title: heroTitle.value,
+            slogan: heroSlogan.value,
+            address_text: heroAddressText.value,
+            address_link: heroAddressLink.value
+        })
+    });
+
+    alert("Hero section updated successfully");
+    heroManager.style.display = "none";
+    changedImages = {};
+};
+</script>
+
+<style>
+/* ===== PORTFOLIO SECTION ===== */
+.portfolio-section {
+    padding: 80px 60px 40px;
+    background: #f5f1eb;   /* mushroom white */
+    color: #222;
+}
+
+/* MAIN TITLE */
+.portfolio-main-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 60px;
+    color: #1a1a1a;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.portfolio-sub-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    margin-bottom: 25px;
+    color: #1a1a1a;
+    border-bottom: 1px solid rgba(0,0,0,0.2);
+    padding-bottom: 10px;
+}
+
+.portfolio-row {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+    align-items: flex-start;
+}
+
+/* LEFT SLIDER */
+.portfolio-slider {
+    flex: 1;
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+}
+
+.portfolio-slider img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+}
+
+.portfolio-slider img.active {
+    opacity: 1;
+}
+
+/* RIGHT DESCRIPTION */
+.portfolio-description {
+    flex: 1;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #333;
+}
+
+/* TITLE ROW */
+.portfolio-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* pushes pencil to right */
+    margin-bottom: 60px;
+}
+.portfolio-edit-icon {
+    font-size: 35px;
+    color: #555;
+    transform: scaleX(-1);
+    user-select: none;
+    cursor: pointer; /* shows hand cursor */
+}
+
+.portfolio-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.portfolio-add-icon {
+    font-size: 35px;        /* same as pencil */
+    color: #555;
+    user-select: none;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .portfolio-row {
+        flex-direction: column;
+    }
+
+    .portfolio-slider {
+        height: 300px;
+    }
+
+    .portfolio-main-title {
+        font-size: 45px;
+    }
+
+    .portfolio-sub-title {
+        font-size: 30px;
+    }
+}
+</style>
+
+<section id="portfolio" class="portfolio-section">
+    <div class="portfolio-title-row">
+        <h2 class="portfolio-main-title">PORTFOLIO</h2>
+
+        <div class="portfolio-icons">
+            <span class="portfolio-add-icon" id="openAddPortfolio">&#43;</span>
+            <span class="portfolio-edit-icon" id="openPortfolioEditor">&#9998;</span>
+        </div>
+    </div>
+
+
+    {% for stype, data in portfolio.items() %}
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <h3 class="portfolio-sub-title" style="margin:0;">{{ stype }}</h3>
+            <span class="portfolio-delete-icon" 
+                style="font-size:22px; color:#000000; cursor:pointer;" 
+                data-stype="{{ stype }}">&#128465;</span>
+        </div>
+
+        <div class="portfolio-row">
+            <!-- LEFT : PHOTO SLIDER -->
+            <div class="portfolio-slider" data-slider>
+                {% for img in data.images %}
+                    <img src="{{ url_for('uploaded_files', filename=img) }}">
+                {% endfor %}
+            </div>
+
+            <!-- RIGHT : DESCRIPTION -->
+            <div class="portfolio-description">
+                {{ data.description }}
+            </div>
+        </div>
+    {% endfor %}
+
+</section>
+
+<script>
+document.querySelectorAll('[data-slider]').forEach(slider => {
+    let imgs = slider.querySelectorAll('img');
+    let i = 0;
+
+    function show() {
+        imgs.forEach((img, idx) => {
+            img.classList.toggle('active', idx === i);
+        });
+        i = (i + 1) % imgs.length;
+    }
+
+    show();
+    setInterval(show, 2500);
+});
+
+document.querySelectorAll('.portfolio-delete-icon').forEach(icon => {
+    icon.addEventListener('click', () => {
+        const stype = icon.dataset.stype;
+
+        // First confirmation
+        if (!confirm(`Are you sure you want to delete all images for "${stype}"?\nThis action cannot be undone.`)) {
+            return; // Cancel clicked
+        }
+
+        // Second confirmation
+        if (!confirm(`Please confirm again: Delete "${stype}" permanently?`)) {
+            return; // Cancel clicked
+        }
+
+        // Send delete request to Flask
+        fetch("/delete-portfolio-shooting-type", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ shooting_type: stype })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.status === "success") {
+                alert(`"${stype}" has been deleted successfully.`);
+                // Remove section from DOM
+                icon.closest('.portfolio-row').previousElementSibling.remove(); // remove subheading div
+                icon.closest('.portfolio-row').remove(); // remove slider + description
+            } else {
+                alert("Error deleting: " + (data.message || "Unknown error"));
+            }
+        })
+        .catch(err => alert("Error deleting: " + err));
+    });
+});
+
+</script>
+
+<!-- ================= ADD PORTFOLIO MODAL ================= -->
+<style>
+.portfolio-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.portfolio-modal-box {
+    background: #ffffff;
+    width: 95vw;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 28px 32px;
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {transform: translateY(20px); opacity: 0;}
+    to {transform: translateY(0); opacity: 1;}
+}
+
+.close-modal {
+    position: absolute;
+    right: 18px;
+    top: 14px;
+    font-size: 26px;
+    cursor: pointer;
+    color: #666;
+}
+
+.portfolio-modal-box h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* FORM ELEMENTS */
+.portfolio-modal-box label {
+    font-weight: 600;
+    display: block;
+    margin: 15px 0 6px;
+}
+
+.portfolio-modal-box input[type="text"],
+textarea#portfolioDescription,
+input.portfolioFile {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+textarea#portfolioDescription {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.error-text {
+    color: #d93025;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* FOOTER BUTTON */
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+}
+
+#addPortfolioBtn {
+    background: linear-gradient(135deg, #4a90e2, #357ABD);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 6px;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#addPortfolioBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+</style>
+
+<div id="addPortfolioModal" class="portfolio-modal">
+  <div class="portfolio-modal-box">
+    <span class="close-modal" id="closePortfolioModal">&times;</span>
+    <h2>Add New Portfolio</h2>
+
+    <label>Shooting Type</label>
+    <input type="text" id="shootingTypeInput" placeholder="Enter shooting type">
+    <div id="stypeError" class="error-text"></div>
+
+    <label>Upload Photos (Max 10)</label>
+    <div id="photoInputsContainer"></div>
+    <button type="button" id="addPhotoInputBtn" style="margin-bottom:10px;">Add Photo</button>
+    <div id="photoError" class="error-text"></div>
+
+    <label>Description</label>
+    <textarea id="portfolioDescription" placeholder="Write something about this portfolio..."></textarea>
+
+    <div class="modal-footer">
+        <button id="addPortfolioBtn">ADD</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const modal = document.getElementById("addPortfolioModal");
+document.getElementById("openAddPortfolio").onclick = () => modal.style.display = "flex";
+document.getElementById("closePortfolioModal").onclick = () => modal.style.display = "none";
+
+// Shooting type check
+document.getElementById("shootingTypeInput").addEventListener("blur", function() {
+    let stype = this.value.trim();
+    if (!stype) return;
+
+    fetch("/check-shooting-type", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({shooting_type: stype})
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("stypeError").innerText =
+            data.exists ? `Shooting type "${stype}" already exists` : "";
+    });
+});
+
+// Add photo inputs dynamically (up to 10)
+const photoContainer = document.getElementById("photoInputsContainer");
+const addPhotoBtn = document.getElementById("addPhotoInputBtn");
+
+function createPhotoInput(index) {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/*";
+    input.className = "portfolioFile";
+    input.dataset.index = index;
+    photoContainer.appendChild(input);
+}
+
+let photoCount = 0;
+addPhotoBtn.onclick = () => {
+    if (photoCount < 10) {
+        createPhotoInput(photoCount);
+        photoCount++;
+    } else {
+        document.getElementById("photoError").innerText = "Maximum 10 photos allowed";
+    }
+};
+
+// Add portfolio submit
+document.getElementById("addPortfolioBtn").onclick = () => {
+    let stype = document.getElementById("shootingTypeInput").value.trim();
+    let desc = document.getElementById("portfolioDescription").value.trim();
+    let photoInputs = document.querySelectorAll(".portfolioFile");
+
+    // Check if more than 10 photos selected
+    if (photoInputs.length > 10) {
+        document.getElementById("photoError").innerText = "You can upload max 10 photos";
+        return;
+    } else {
+        document.getElementById("photoError").innerText = "";
+    }
+
+    let formData = new FormData();
+    formData.append("shooting_type", stype);
+    formData.append("description", desc);
+
+    photoInputs.forEach(input => {
+        if (input.files[0]) {
+            formData.append("photos", input.files[0]);
+        }
+    });
+
+    fetch("/add-portfolio", { method: "POST", body: formData })
+    .then(res => res.json())
+    .then(data => {
+        if (data.status === "success") location.reload();
+        else if (data.status === "exists")
+            document.getElementById("stypeError").innerText =
+                `Shooting type "${stype}" already exists`;
+        else alert("Error adding portfolio");
+    });
+};
+</script>
+
+<style>
+.pfedit-modal {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.85);
+    z-index:9999;
+    justify-content:center;
+    align-items:center;
+}
+.pfedit-box {
+    background:#fff;
+    width:95%;
+    max-width:1100px;
+    padding:25px;
+    border-radius:10px;
+    max-height:90vh;
+    overflow:auto;
+    position:relative;
+}
+.pfedit-close {
+    position:absolute;
+    right:15px;
+    top:10px;
+    font-size:28px;
+    cursor:pointer;
+}
+.pfedit-grid {
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:15px;
+    margin:20px 0;
+}
+.pfedit-card {
+    border:1px solid #ccc;
+    padding:8px;
+    border-radius:8px;
+    text-align:center;
+}
+.pfedit-card img {
+    width:100%;
+    height:120px;
+    object-fit:cover;
+    margin-bottom:5px;
+}
+.pfedit-card button {
+    margin:2px;
+    padding:4px 8px;
+    font-size:12px;
+}
+#pfedit-description {
+    width:100%;
+    height:120px;
+    margin-top:10px;
+}
+#pfedit-save-btn {
+    margin-top:15px;
+    padding:10px 20px;
+    background:black;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+</style>
+
+<!-- PORTFOLIO EDITOR POPUP -->
+<div id="pfedit-modal" class="pfedit-modal">
+  <div class="pfedit-box">
+    <span class="pfedit-close" id="pfedit-close-btn">&times;</span>
+    <h2>Portfolio Details</h2>
+
+    <label>Shooting Type</label>
+    <select id="pfedit-type-select"></select>
+
+    <div id="pfedit-image-grid" class="pfedit-grid"></div>
+
+    <h3>Description</h3>
+    <textarea id="pfedit-description"></textarea>
+
+    <button id="pfedit-save-btn">SAVE</button>
+  </div>
+</div>
+<script>
+const pfModal = document.getElementById("pfedit-modal");
+const pfOpenBtn = document.getElementById("openPortfolioEditor");
+const pfCloseBtn = document.getElementById("pfedit-close-btn");
+const pfTypeSelect = document.getElementById("pfedit-type-select");
+const pfGrid = document.getElementById("pfedit-image-grid");
+const pfDescBox = document.getElementById("pfedit-description");
+const pfSaveBtn = document.getElementById("pfedit-save-btn");
+
+let pfRemovedIds = [];
+let pfChangedFiles = {};
+
+pfOpenBtn.onclick = () => {
+    pfModal.style.display = "flex";
+    loadPortfolioTypesUnique();
+};
+
+pfCloseBtn.onclick = () => {
+    pfModal.style.display = "none";
+    pfRemovedIds = [];
+    pfChangedFiles = {};
+};
+
+function loadPortfolioTypesUnique(){
+    fetch("/admin/portfolio/types")
+    .then(res=>res.json())
+    .then(data=>{
+        pfTypeSelect.innerHTML="";
+        data.forEach(t=>{
+            let opt=document.createElement("option");
+            opt.value=t;
+            opt.textContent=t;
+            pfTypeSelect.appendChild(opt);
+        });
+        loadPortfolioImagesUnique();
+    });
+}
+
+pfTypeSelect.onchange = loadPortfolioImagesUnique;
+
+function loadPortfolioImagesUnique(){
+    fetch(`/admin/portfolio/${pfTypeSelect.value}`)
+    .then(res=>res.json())
+    .then(data=>{
+        pfGrid.innerHTML="";
+        pfDescBox.value = data.description;
+
+        data.images.forEach(item=>{
+            let card=document.createElement("div");
+            card.className="pfedit-card";
+
+            let imageHtml = item.image
+                ? `<img src="/uploads/${item.image}">`
+                : "<div style='height:120px;background:#eee'></div>";
+
+            card.innerHTML = `
+                ${imageHtml}
+                <br>
+                <button onclick="pfViewImage('/uploads/${item.image}')">VIEW</button>
+                <button onclick="pfRemoveImage(${item.id}, this)">REMOVE</button>
+                <input type="file" style="display:none">
+                <button onclick="pfChangeImage(${item.id}, this)">CHANGE</button>
+            `;
+            pfGrid.appendChild(card);
+        });
+    });
+}
+
+function pfViewImage(src){
+    if(src && !src.includes("null")){
+        window.open(src, "_blank");
+    }
+}
+
+function pfRemoveImage(id, btn){
+    if(!pfRemovedIds.includes(id)){
+        pfRemovedIds.push(id);
+    }
+    btn.parentElement.querySelector("img")?.remove();
+}
+
+function pfChangeImage(id, btn){
+    let input = btn.previousElementSibling;
+    input.click();
+
+    input.onchange = () => {
+        pfChangedFiles[id] = input.files[0];
+
+        let reader = new FileReader();
+        reader.onload = e => {
+            btn.parentElement.querySelector("img")?.remove();
+            let img = document.createElement("img");
+            img.src = e.target.result;
+            btn.parentElement.prepend(img);
+        };
+        reader.readAsDataURL(input.files[0]);
+    };
+}
+
+pfSaveBtn.onclick = () => {
+    let formData = new FormData();
+    formData.append("shooting_type", pfTypeSelect.value);
+    formData.append("description", pfDescBox.value);
+
+    pfRemovedIds.forEach(id => formData.append("removed_ids[]", id));
+    for(let id in pfChangedFiles){
+        formData.append("change_"+id, pfChangedFiles[id]);
+    }
+
+    fetch("/admin/portfolio/save", { method:"POST", body:formData })
+    .then(res=>res.json())
+    .then(()=> {
+        alert("Saved Successfully");
+        pfModal.style.display="none";
+        location.reload();
+    });
+};
+</script>
+
+
+<style>
+/* ===== FULLSCREEN POPUP ===== */
+.image-popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.image-popup.active {
+    display: flex;
+}
+
+.popup-img {
+    max-width: 90%;
+    max-height: 85%;
+    object-fit: contain;
+}
+
+/* CLOSE BUTTON */
+.popup-closes {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    font-size: 32px;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* ARROWS */
+.popup-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 45px;
+    color: #fff;
+    cursor: pointer;
+    padding: 10px 18px;
+    user-select: none;
+}
+
+.popup-arrow.left { left: 20px; }
+.popup-arrow.right { right: 20px; }
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .popup-arrow {
+        font-size: 35px;
+    }
+
+    .popup-closes {
+        font-size: 26px;
+        top: 15px;
+        right: 20px;
+    }
+}
+</style>
+
+<div class="image-popup" id="imagePopup">
+    <span class="popup-closes" id="popupClose">&times;</span>
+    <span class="popup-arrow left" id="popupPrev">&lt;</span>
+    <img class="popup-img" id="popupImg">
+    <span class="popup-arrow right" id="popupNext">&gt;</span>
+</div>
+
+<script>
+/* AUTO SLIDER */
+document.querySelectorAll('[data-slider]').forEach(slider => {
+    let imgs = slider.querySelectorAll('img');
+    let i = 0;
+
+    function show() {
+        imgs.forEach((img, idx) => {
+            img.classList.toggle('active', idx === i);
+        });
+        i = (i + 1) % imgs.length;
+    }
+
+    show();
+    setInterval(show, 2500);
+});
+
+/* POPUP LOGIC (RENAMED VARIABLES ONLY) */
+const imagePopupBox = document.getElementById('imagePopup');
+const imagePopupImg = document.getElementById('popupImg');
+const imagePopupClose = document.getElementById('popupClose');
+const imagePopupPrev = document.getElementById('popupPrev');
+const imagePopupNext = document.getElementById('popupNext');
+
+let currentImages = [];
+let currentIndex = 0;
+
+document.querySelectorAll('.portfolio-slider img').forEach(img => {
+    img.addEventListener('click', () => {
+        const slider = img.closest('.portfolio-slider');
+        currentImages = Array.from(slider.querySelectorAll('img'));
+        currentIndex = currentImages.indexOf(img);
+
+        imagePopupImg.src = img.src;
+        imagePopupBox.classList.add('active');
+    });
+});
+
+function showPopupImage(index) {
+    if (index < 0) index = currentImages.length - 1;
+    if (index >= currentImages.length) index = 0;
+    currentIndex = index;
+    imagePopupImg.src = currentImages[currentIndex].src;
+}
+
+imagePopupPrev.onclick = () => showPopupImage(currentIndex - 1);
+imagePopupNext.onclick = () => showPopupImage(currentIndex + 1);
+
+imagePopupClose.onclick = () => imagePopupBox.classList.remove('active');
+
+/* CLICK OUTSIDE IMAGE TO CLOSE */
+imagePopupBox.addEventListener('click', e => {
+    if (e.target === imagePopupBox) {
+        imagePopupBox.classList.remove('active');
+    }
+});
+</script>
+
+{% raw %}
+<style>
+/* ===== POST FILTER ===== */
+#post-filter{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
+.filter-box{
+    background:transparent;
+    padding:8px 16px;
+    border-radius:20px;
+    color:#000000;
+    cursor:pointer;
+}
+.filter-box.active{
+    background:#2ecc71;
+    color:#fff;
+    border-color:#2ecc71;
+}
+
+/* ===== POSTS GRID ===== */
+#posts-container{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:25px;
+}
+.post-card{
+    background:transparent;
+    padding:10px;
+    border-radius:10px;
+}
+.hidden-post{display:none;}
+
+/* ===== POST SLIDER ===== */
+.post-slider{
+    position:relative;
+    width:100%;
+    aspect-ratio:4/5;
+    overflow:hidden;
+    border-radius:10px;
+    background:#f5f1eb;
+}
+
+
+/* ===== BLUR LAYER ===== */
+.post-slider::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:var(--bg);
+    background-size:cover;
+    background-position:center;
+    filter:blur(30px);
+    transform:scale(1.3);
+    opacity:0;
+    z-index:1;
+}
+
+/* image blur only when needed */
+.post-slider.bg-ready::before{
+    opacity:1;
+}
+
+/* 🔥 video blur always ON */
+.post-slider.has-video::before{
+    opacity:1;
+}
+
+/* ===== IMAGE ===== */
+.post-slider img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    object-position:center;
+    opacity:0;
+    transition:0.5s;
+    z-index:2;
+}
+.post-slider img.active{
+    opacity:1;
+}
+
+/* ===== VIDEO ===== */
+.post-slider video{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:contain;          /* center fit */
+    object-position:center;
+    opacity:0;
+    transition:0.5s;
+    z-index:2;                   /* blur ke upar */
+}
+.post-slider video.active{
+    opacity:1;
+}
+
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1200px){
+    #posts-container{grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:768px){
+    #posts-container{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:480px){
+    #posts-container{grid-template-columns:repeat(1,1fr);}
+}
+
+/* ===== VIEW ALL BUTTON ===== */
+#view-all{
+    display:block;
+    margin:20px auto 0 auto;
+    padding:10px 25px;
+    font-size:16px;
+    cursor:pointer;
+    background:#e0e031;
+    border:2px solid #e0e031;
+    border-radius:10px;
+    color:#fff;
+    transition:0.3s;
+}
+#view-all:hover{
+    background:#e0e031;
+    color:#fff;
+}
+
+/* ===== POPUP ===== */
+.popup-overlay{
+    position:fixed;
+    inset:0;
+    background:#1C2431;
+    display:none;
+    z-index:999;
+}
+.popup-box{
+    background:#f5f1eb;
+    width:90%;
+    max-width:1400px;
+    max-height:90vh;
+    margin:40px auto;
+    padding:0;
+    border-radius:15px;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+}
+
+.popup-header-container{
+    flex-shrink:0;
+    background:#f5f1eb;
+}
+.popup-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 30px 10px 30px;
+}
+.popup-header h2{font-size:36px;}
+#popup-close{
+    font-size:38px;
+    cursor:pointer;
+}
+
+.popup-filters{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    padding:10px 30px 15px 30px;
+    border-top:1px solid #ccc;
+}
+.popup-filter{
+    padding:8px 18px;
+    border-radius:20px;
+    border:1px solid #aaa;
+    cursor:pointer;
+}
+.popup-filter.active{
+    background:#2ecc71;
+    color:#fff;
+    border-color:#2ecc71;
+}
+
+/* ===== POPUP POSTS GRID ===== */
+.popup-posts{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:25px;
+    padding:20px 30px;
+    overflow-y:auto;
+    flex-grow:1;
+}
+@media(max-width:1200px){
+    .popup-posts{grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:768px){
+    .popup-posts{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:480px){
+    .popup-posts{grid-template-columns:repeat(1,1fr);}
+}
+/* ===== HEADING WITH ICON ===== */
+.portfolio-main-title-container {
+    display: flex;
+    justify-content: space-between;  /* POST left, + icon right */
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.add-post-icon {
+    font-size: 36px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #000000;
+    transition: transform 0.3s, color 0.3s;
+}
+
+.add-post-icon:hover {
+    transform: rotate(90deg);
+    color: #000000;
+}
+
+</style>
+{% endraw %}
+
+<section id="posts" class="portfolio-section">
+    <div class="portfolio-main-title-container">
+        <h2 class="portfolio-main-title">POST</h2>
+        <span class="add-post-icon">+</span>
+    </div>
+
+
+    <div id="post-filter">
+        <div class="filter-box active" data-filter="all">All</div>
+        {% for stype in shooting_types %}
+        <div class="filter-box" data-filter="{{ stype }}">{{ stype }}</div>
+        {% endfor %}
+    </div>
+
+    <div id="posts-container">
+        {% for post in grouped_posts %}
+        <div class="post-card {% if loop.index > 10 %}hidden-post{% endif %}"
+            data-type="{{ post.shooting_type }}"
+            data-description="{{ post.description | e }}">
+
+            <div class="post-slider" data-slider>
+                {% for media in post.group %}
+                {% set ext = media.image.split('.')[-1]|lower %}
+                {% if ext in ['mp4','webm','ogg'] %}
+                    <video
+                        src="{{ url_for('uploaded_files', filename=media.image) }}"
+                        muted
+                        playsinline
+                        preload="metadata">
+                    </video>
+                {% else %}
+                    <img src="{{ url_for('uploaded_files', filename=media.image) }}">
+                {% endif %}
+                {% endfor %}
+            </div>
+           
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if grouped_posts|length > 10 %}
+    <button id="view-all" class="button">View All</button>
+    {% endif %}
+</section>
+
+<div id="post-popup" class="popup-overlay">
+    <div class="popup-box">
+        <div class="popup-header-container">
+            <div class="popup-header">
+                <h2>All Posts</h2>
+                <span id="popup-close">&times;</span>
+            </div>
+            <div class="popup-filters">
+                <div class="popup-filter" data-filter="all">All</div>
+                {% for stype in shooting_types %}
+                <div class="popup-filter" data-filter="{{ stype }}">{{ stype }}</div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="popup-posts">
+            {% for post in grouped_posts %}
+            <div class="post-card"
+                data-type="{{ post.shooting_type }}"
+                data-description="{{ post.description | e }}">
+
+                <div class="post-slider" data-slider>
+                    {% for media in post.group %}
+                    {% set ext = media.image.split('.')[-1]|lower %}
+                    {% if ext in ['mp4','webm','ogg'] %}
+                        <video
+                            src="{{ url_for('uploaded_files', filename=media.image) }}"
+                            muted
+                            playsinline
+                            preload="metadata">
+                        </video>
+                    {% else %}
+                        <img src="{{ url_for('uploaded_files', filename=media.image) }}">
+                    {% endif %}
+                    {% endfor %}
+                </div>
+            
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% raw %}
+<script>
+/* ================= MAIN PAGE FILTER ================= */
+const mainFilters = document.querySelectorAll('#post-filter .filter-box');
+const mainPosts = document.querySelectorAll('#posts-container .post-card');
+
+function updateMainPosts(){
+    const activeFilters = Array.from(mainFilters)
+        .filter(f => f.classList.contains('active') && f.dataset.filter !== 'all')
+        .map(f => f.dataset.filter);
+
+    mainPosts.forEach((card, idx) => {
+        if(idx >= 10) return;
+        if(activeFilters.length === 0 || mainFilters[0].classList.contains('active')){
+            card.style.display = 'block';
+        } else {
+            card.style.display = activeFilters.includes(card.dataset.type) ? 'block' : 'none';
+        }
+    });
+}
+
+mainFilters.forEach(f => f.classList.remove('active'));
+mainFilters[0].classList.add('active');
+updateMainPosts();
+
+mainFilters.forEach(f=>{
+    f.onclick = ()=>{
+        if(f.dataset.filter === 'all'){
+            mainFilters.forEach(x=>x.classList.remove('active'));
+            f.classList.add('active');
+        } else {
+            f.classList.toggle('active');
+            if(f.classList.contains('active')) mainFilters[0].classList.remove('active');
+            if(!Array.from(mainFilters).some(x=>x.classList.contains('active'))){
+                mainFilters[0].classList.add('active');
+            }
+        }
+        updateMainPosts();
+    }
+});
+
+/* ================= SLIDER (IMAGE + VIDEO) ================= */
+function initSliders(scope=document){
+    scope.querySelectorAll('[data-slider]').forEach(slider=>{
+        const items = slider.querySelectorAll('img, video');
+        let i = 0;
+
+        if(items.length === 1){
+            items[0].classList.add('active');
+            if(items[0].tagName === 'VIDEO'){
+                items[0].pause();
+                items[0].currentTime = 0;
+            }
+            return;
+        }
+
+        function show(){
+            items.forEach((el,idx)=>{
+                el.classList.toggle('active', idx === i);
+                if(el.tagName === 'VIDEO'){
+                    el.pause();
+                    el.currentTime = 0;
+                }
+            });
+            i = (i + 1) % items.length;
+        }
+
+        show();
+        clearInterval(slider._interval);
+        slider._interval = setInterval(show, 2500);
+    });
+}
+
+/* ================= IMAGE BLUR (UNCHANGED LOGIC) ================= */
+function applyImageBlur(scope=document){
+    scope.querySelectorAll('.post-slider img').forEach(img=>{
+        const slider = img.closest('.post-slider');
+        if(!slider) return;
+
+        function apply(){
+            const imgRatio = img.naturalWidth / img.naturalHeight;
+            const boxRatio = slider.clientWidth / slider.clientHeight;
+            if(Math.abs(imgRatio - boxRatio) > 0.1){
+                slider.style.setProperty('--bg', `url(${img.src})`);
+                slider.classList.add('bg-ready');
+            }
+        }
+        img.complete ? apply() : img.onload = apply;
+    });
+}
+
+function applyVideoBlur(scope=document){
+    scope.querySelectorAll('.post-slider video').forEach(video=>{
+        const slider = video.closest('.post-slider');
+        if(!slider) return;
+
+        slider.classList.add('has-video');
+
+        /* 🔥 FORCE poster generation */
+        const makePoster = () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth || 300;
+            canvas.height = video.videoHeight || 400;
+
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            try{
+                const img = canvas.toDataURL('image/jpeg',0.6);
+                slider.style.setProperty('--bg', `url(${img})`);
+                slider.classList.add('bg-ready');
+            }catch(e){
+                console.warn("Video blur failed");
+            }
+        };
+
+        if(video.readyState >= 2){
+            makePoster();
+        }else{
+            video.addEventListener('loadeddata', makePoster, { once:true });
+        }
+
+        video.pause();
+        video.currentTime = 0;
+    });
+}
+
+
+/* ================= INIT MAIN PAGE ================= */
+initSliders();
+applyImageBlur();
+applyVideoBlur();
+
+/* ================= POPUP ================= */
+const popup = document.getElementById('post-popup');
+const viewBtn = document.getElementById('view-all');
+const closeBtn = document.getElementById('popup-close');
+const popupFilters = document.querySelectorAll('.popup-filter');
+
+if(viewBtn){
+    viewBtn.onclick = ()=>{
+        popup.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+
+        popupFilters.forEach(f=>f.classList.remove('active'));
+        document.querySelector('.popup-filter[data-filter="all"]')?.classList.add('active');
+
+        document.querySelectorAll('.popup-posts .post-card')
+            .forEach(c=>c.style.display='block');
+
+        setTimeout(()=>{
+            const scope = document.querySelector('.popup-posts');
+            initSliders(scope);
+            applyImageBlur(scope);
+            applyVideoBlur(scope);
+        },50);
+    }
+}
+
+closeBtn.onclick = ()=>{
+    popup.style.display = 'none';
+    document.body.style.overflow = 'auto';
+};
+
+/* ================= POPUP FILTER ================= */
+popupFilters.forEach(f=>{
+    f.onclick = ()=>{
+        const val = f.dataset.filter;
+
+        if(val === 'all'){
+            popupFilters.forEach(x=>x.classList.remove('active'));
+            f.classList.add('active');
+        } else {
+            document.querySelector('.popup-filter[data-filter="all"]')?.classList.remove('active');
+            f.classList.toggle('active');
+        }
+
+        let active = Array.from(popupFilters)
+            .filter(x=>x.classList.contains('active'))
+            .map(x=>x.dataset.filter);
+
+        if(active.length === 0){
+            document.querySelector('.popup-filter[data-filter="all"]')?.classList.add('active');
+            active = ['all'];
+        }
+
+        document.querySelectorAll('.popup-posts .post-card').forEach(c=>{
+            c.style.display =
+                active.includes('all') || active.includes(c.dataset.type)
+                ? 'block' : 'none';
+        });
+    }
+});
+</script>
+{% endraw %}
+
+<style>
+.upload-post-popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.7);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+}
+.upload-post-box{
+    background:#fff;
+    width:95%;
+    max-width:500px;
+    padding:25px;
+    border-radius:10px;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+.close-upload-post{
+    position:absolute;
+    right:15px;
+    top:10px;
+    font-size:26px;
+    cursor:pointer;
+}
+#uploadPostBtn{
+    background:#007bff;
+    color:#fff;
+    border:none;
+    padding:10px;
+    border-radius:6px;
+    cursor:pointer;
+}
+</style>
+<div id="uploadPostPopup" class="upload-post-popup">
+  <div class="upload-post-box">
+    <span class="close-upload-post">&times;</span>
+    <h2>Upload Post</h2>
+
+    <label>Shooting Type</label>
+    <select id="uploadShootingType" name="shooting_type">
+      {% for stype in shooting_types %}
+      <option value="{{ stype }}">{{ stype }}</option>
+      {% endfor %}
+      <option value="Other">Other</option>
+    </select>
+
+    <input type="text" id="uploadNewType" name="new_shooting_type"
+           placeholder="Enter new shooting type" style="display:none;">
+
+    <label>Select Photos / Videos (Max 10)</label>
+    <input type="file" id="uploadMediaInput" name="media" multiple accept="image/*,video/*">
+
+    <label>Description</label>
+    <textarea id="uploadDescription" name="description"></textarea>
+
+    <button id="uploadPostBtn">Upload</button>
+  </div>
+</div>
+
+<script>
+const addPostIconBtn = document.querySelector('.add-post-icon');
+const uploadPostPopup = document.getElementById('uploadPostPopup');
+const closeUploadPostBtn = document.querySelector('.close-upload-post');
+const uploadShootingType = document.getElementById('uploadShootingType');
+const uploadNewTypeInput = document.getElementById('uploadNewType');
+
+addPostIconBtn.addEventListener('click', () => {
+    uploadPostPopup.style.display = "flex";
+});
+
+closeUploadPostBtn.addEventListener('click', () => {
+    uploadPostPopup.style.display = "none";
+});
+
+uploadShootingType.addEventListener('change', () => {
+    uploadNewTypeInput.style.display =
+        uploadShootingType.value === "Other" ? "block" : "none";
+});
+
+document.getElementById("uploadPostBtn").addEventListener('click', async () => {
+    const files = document.getElementById("uploadMediaInput").files;
+
+    if(files.length === 0){
+        alert("Please select at least one file");
+        return;
+    }
+    if(files.length > 10){
+        alert("Max 10 files allowed");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("shooting_type", uploadShootingType.value);
+    formData.append("new_shooting_type", uploadNewTypeInput.value);
+    formData.append("description", document.getElementById("uploadDescription").value);
+
+    for(let i=0;i<files.length;i++){
+        formData.append("media", files[i]);
+    }
+
+    try {
+        const res = await fetch("/upload-post", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await res.json();
+
+        if(data.status === "success"){
+            alert("Photos uploaded successfully ✅");
+            location.reload(); // 🔥 Auto refresh
+        } else {
+            alert("Upload failed. Try again.");
+        }
+    } catch (error) {
+        alert("Server error. Please try again.");
+    }
+});
+</script>
+
+<style>
+.fs-overlay{
+    position:fixed;
+    inset:0;
+    background:#1C2431;
+    z-index:2000;
+    display:none;
+    overflow:hidden; 
+    scroll-snap-type:y mandatory;
+}
+.fs-layout{
+    display:flex;
+    height:100%;
+    justify-content:center;
+    align-items:flex-start;
+    gap:50px;   /* very small gap */
+}
+
+.fs-post{
+    height:100vh;
+    overflow:visible;   /* allow arrows to be visible outside */
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    scroll-snap-align:start;
+    scroll-snap-stop:always;
+    position:relative; /* IMPORTANT */
+}
+
+.fs-slider{
+    position:relative;
+    width:100%;
+    max-width:500px;
+    height:70vh;              /* ✅ consistent reel height */
+
+    background:transparent;
+    border-radius:22px;
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.fs-slider img,
+.fs-slider video{
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;   /* full media visible, no crop */
+    display:none;
+}
+
+.fs-slider .active{
+    display:block;
+}
+
+/* Portrait → center horizontally */
+.media-portrait{
+    width:auto;
+    height:100%;
+}
+
+/* Landscape → center vertically */
+.media-landscape{
+    width:100%;
+    height:auto;
+}
+
+/* arrows */
+.fs-prev,
+.fs-next{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:#1C2431;
+    color:#fff;
+    font-size:26px;
+    padding:8px 14px;
+    cursor:pointer;
+    z-index:20;
+    border-radius:8px;
+}
+
+/* Position OUTSIDE the 500px card */
+.fs-prev{left:-15px}
+.fs-next{right:-15px}
+/* dots */
+.fs-dots{
+    position:absolute;
+    bottom:15px;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    gap:6px;
+    z-index:10;
+}
+.fs-dot{
+    width:8px;
+    height:8px;
+    background:#777;
+    border-radius:50%;
+}
+.fs-dot.active{background:#fff}
+
+/* CLOSE BUTTON */
+/* CLOSE BUTTON */
+.fs-close{
+    font-size:34px;
+    color:#fff;
+    cursor:pointer;
+}
+
+/* MUTE BUTTON */
+.fs-mute{
+    width:46px;
+    height:46px;
+    background:#1C2431;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+}
+
+
+.fs-mute img{
+    width:70px;
+    height:50px;
+}
+
+.fs-mute:hover{
+    background:#1C2431;
+}
+
+/* ===== SCROLLABLE BUT HIDDEN SCROLLBAR ===== */
+.fs-posts, .fs-description {
+    overflow-y: scroll;           /* allow scrolling */
+    -ms-overflow-style: none;     /* IE & Edge */
+    scrollbar-width: none;         /* Firefox */
+}
+
+.fs-posts::-webkit-scrollbar,
+.fs-description::-webkit-scrollbar {
+    width: 0px;                   /* Chrome, Safari, Edge */
+    background: transparent;
+}
+
+.fs-posts {
+    flex: 0 1 500px; 
+    min-width: 400px;
+    height: 100%;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    scroll-snap-stop: always;
+    
+}
+
+.fs-description{
+    flex: 0 1 500px;       /* same as media card */
+    min-width: 250px;      /* optional: ensures readability */
+    height: 100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start; 
+    padding:0;
+    margin:0;
+}
+/* BUTTON ROW ABOVE CARD */
+.fs-desc-topbar{
+    width:100%;
+    max-width:500px; /* same width as card */
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    gap:12px;
+    margin-bottom:10px; /* space above card */
+}
+
+.fs-desc-card{
+    width:100%;
+    max-width:500px;     /* SAME as .fs-slider */
+    height:80vh;         /* SAME as .fs-slider */
+
+    background:#fff;
+    color:#000;
+    border-radius:18px;
+
+    padding:26px 24px;
+    box-sizing:border-box;
+
+    overflow-y:auto;     /* text scrolls inside */
+    position:relative;
+}
+
+/* WHITE CARD */
+.fs-description > .fs-desc-card{
+    background:#ffffff;
+    color:#000;
+    width:100%;
+    max-height:85vh;
+
+    padding:25px 22px;
+    border-radius:16px;          /* ✅ rounded edge */
+    overflow-y:auto;             /* ✅ only this scrolls */
+
+    box-sizing:border-box;
+}
+.fs-shooting-type{
+    font-size:22px;
+    margin-bottom:14px;
+    text-transform:capitalize;
+}
+
+.fs-desc-text{
+    font-size:16px;
+    line-height:1.6;
+    white-space:pre-line;
+}
+
+.fs-posts, .fs-description {
+    overflow-y: scroll;
+}
+
+/* scrollbar hidden */
+/* scrollbar hidden */
+.fs-desc-card::-webkit-scrollbar{
+    width:0;
+}
+.fs-desc-card{
+    scrollbar-width:none;
+}
+
+.fs-slider,
+.fs-desc-card{
+    margin:0;
+}
+
+/* MOBILE INSTAGRAM STYLE DESCRIPTION */
+@media (max-width:768px){
+
+  .fs-desc-card{
+      background:transparent;
+      color:#fff;
+      padding:15px;
+      position:relative;
+  }
+
+  /* Show only 1 line */
+  .fs-desc-text{
+      display:-webkit-box;
+      -webkit-line-clamp:1;
+      -webkit-box-orient:vertical;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      line-height:1.5;
+      max-width:100%;
+  }
+
+  /* More button */
+  .fs-mobile-more{
+      margin-top:4px;
+  }
+
+  .fs-more-btn{
+      color:#aaa;
+      font-size:14px;
+      cursor:pointer;
+  }
+
+  /* FULLSCREEN TRANSPARENT DESCRIPTION OVERLAY */
+  .fs-full-desc{
+      position:fixed;
+      bottom:0;
+      left:0;
+      width:100%;
+      max-height:70%;
+      background:rgba(0,0,0,0.85);
+      color:#fff;
+      padding:20px;
+      box-sizing:border-box;
+      overflow-y:auto;
+      z-index:3000;
+      border-top-left-radius:18px;
+      border-top-right-radius:18px;
+      display:none;
+  }
+
+  .fs-full-desc p{
+      white-space:pre-line;
+      line-height:1.6;
+  }
+
+  .fs-less-btn{
+      display:block;
+      margin-top:15px;
+      color:#bbb;
+      font-size:14px;
+      cursor:pointer;
+  }
+}
+
+.fs-menu-btn{
+    font-size:28px;
+    color:#fff;
+    cursor:pointer;
+    padding:6px 10px;
+    line-height:1;
+    user-select:none;
+}
+.fs-menu-btn:hover{
+    opacity:0.7;
+}
+
+</style>
+<div id="fs-viewer" class="fs-overlay">
+
+    <div class="fs-layout">
+        <div class="fs-posts"></div>
+
+        <!-- RIGHT SIDE -->
+        <div class="fs-description">
+
+            <!-- BUTTON BAR ABOVE CARD -->
+            <div class="fs-desc-topbar">
+                <div class="fs-mute">
+                    <img src="static/MuteIcon.png" alt="Mute/Unmute">
+                </div>
+
+                <!-- NEW 3 DOT MENU -->
+                <div class="fs-menu-btn">⋮</div>
+
+                <span class="fs-close">&times;</span>
+            </div>
+
+            <!-- DESCRIPTION CARD (DESKTOP NORMAL / MOBILE SHORT) -->
+            <div class="fs-desc-card">
+                <h2 class="fs-shooting-type"></h2>
+                <p class="fs-desc-text"></p>
+
+                <!-- MOBILE ONLY MORE BUTTON -->
+                <div class="fs-mobile-more">
+                    <span class="fs-more-btn">More</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MOBILE FULL DESCRIPTION OVERLAY -->
+    <div class="fs-full-desc">
+        <p class="fs-full-desc-text"></p>
+        <span class="fs-less-btn">Less</span>
+    </div>
+
+</div>
+
+<script>
+const fsDesc = document.querySelector('.fs-desc-text');
+const fsType = document.querySelector('.fs-shooting-type');
+const fs = document.getElementById('fs-viewer');
+const fsPosts = document.querySelector('.fs-posts');
+const fsClose = document.querySelector('.fs-close');
+const fsMute = document.querySelector('.fs-mute');
+let fsActivePosts = [];
+
+fsMute.innerHTML = '<img src="static/MuteIcon.png" alt="Mute/Unmute">';
+const fsMuteImg = fsMute.querySelector('img');
+
+let observer = null;
+let currentVideo = null;
+let soundEnabled = false;
+
+/* ===== STOP VIDEO ===== */
+function pauseVideo(){
+    if(currentVideo){
+        currentVideo.pause();
+        currentVideo = null;
+    }
+}
+
+/* ===== UPDATE SOUND ===== */
+function updateSound(){
+    document.querySelectorAll('.fs-post video').forEach(v=>{
+        v.muted = !soundEnabled;
+    });
+    fsMuteImg.src = soundEnabled ? 'static/UnmuteIcon.png' : 'static/MuteIcon.png';
+}
+
+/* ===== MUTE BUTTON VISIBILITY ===== */
+function updateMuteVisibility(activeElement){
+    if(activeElement?.tagName === 'VIDEO'){
+        fsMute.style.pointerEvents = 'auto';
+        fsMute.style.display = 'flex';
+    } else {
+        fsMute.style.pointerEvents = 'none';
+        fsMute.style.display = 'none';
+    }
+}
+
+/* ===== BUILD FULLSCREEN POSTS ===== */
+function buildFS(startIndex, posts){
+    fsActivePosts = posts;   // ✅ store globally
+    fsPosts.innerHTML = '';
+    pauseVideo();
+
+    posts.forEach((card)=>{
+        const description = card.dataset.description;
+        const shootingType = card.dataset.type;
+
+        const fsPost = document.createElement('div');
+        fsPost.className = 'fs-post';
+
+        const slider = document.createElement('div');
+        slider.className = 'fs-slider';
+
+        const media = card.querySelectorAll('img,video');
+        const dots = document.createElement('div');
+        dots.className = 'fs-dots';
+
+        let index = 0;
+
+        media.forEach((m,i)=>{
+            const clone = m.cloneNode(true);
+            clone.classList.toggle('active', i===0);
+
+            /* ===== KEEP YOUR VIDEO SETTINGS ===== */
+            if(clone.tagName === 'VIDEO'){
+                clone.muted = !soundEnabled;
+                clone.playsInline = true;
+                clone.loop = true;
+                clone.controls = true;
+                clone.autoplay = false;
+            }
+
+            /* ===== NEW: PORTRAIT / LANDSCAPE DETECTION ===== */
+            function setMediaType(el){
+                let portrait = false;
+
+                if(el.tagName === "VIDEO"){
+                    portrait = el.videoHeight > el.videoWidth;
+                } else {
+                    portrait = el.naturalHeight > el.naturalWidth;
+                }
+
+                el.classList.add(portrait ? 'media-portrait' : 'media-landscape');
+            }
+
+            if(clone.tagName === "VIDEO"){
+                clone.addEventListener("loadedmetadata", ()=>setMediaType(clone));
+            } else {
+                clone.addEventListener("load", ()=>setMediaType(clone));
+            }
+
+            slider.appendChild(clone);
+
+            if(media.length > 1){
+                const dot = document.createElement('div');
+                dot.className = 'fs-dot' + (i===0 ? ' active' : '');
+                dot.onclick = ()=>{ index = i; update(); };
+                dots.appendChild(dot);
+            }
+        });
+
+
+        if(media.length > 1){
+            slider.insertAdjacentHTML('beforeend',`
+                <span class="fs-prev">&lt;</span>
+                <span class="fs-next">&gt;</span>
+            `);
+        }
+
+        fsPost.appendChild(slider);
+        if(media.length > 1) fsPost.appendChild(dots);
+        fsPosts.appendChild(fsPost);
+
+        const items = slider.querySelectorAll('img,video');
+        const ds = dots.querySelectorAll('.fs-dot');
+
+        function update(){
+            pauseVideo();
+            items.forEach(el=>el.classList.remove('active'));
+            ds.forEach(d=>d.classList.remove('active'));
+
+            const active = items[index];
+            active.classList.add('active');
+            ds[index]?.classList.add('active');
+
+            updateMuteVisibility(active);
+
+            if(active.tagName === 'VIDEO'){
+                currentVideo = active;
+                active.muted = !soundEnabled;
+                active.currentTime = 0; // restart video
+                active.play().catch(()=>{});
+            }
+        }
+
+        slider.querySelector('.fs-prev')?.addEventListener('click', ()=>{
+            index = (index-1+items.length)%items.length;
+            update();
+        });
+        slider.querySelector('.fs-next')?.addEventListener('click', ()=>{
+            index = (index+1)%items.length;
+            update();
+        });
+    });
+
+    setupObserver();
+    fsPosts.children[startIndex]?.scrollIntoView({behavior:'instant'});
+    updateSound();
+}
+
+/* ===== OBSERVER ===== */
+function setupObserver(){
+    if(observer) observer.disconnect();
+
+    observer = new IntersectionObserver(entries=>{
+        entries.forEach(e=>{
+            if(e.intersectionRatio > 0.75){
+                const index = Array.from(fsPosts.children).indexOf(e.target);
+                const activeCard = fsActivePosts[index];
+
+                // ✅ DESCRIPTION UPDATE
+                fsDesc.textContent = activeCard?.dataset.description || '';
+                fsType.textContent = activeCard?.dataset.type || '';
+
+                pauseVideo();
+                const v = e.target.querySelector('video.active');
+                if(v){
+                    currentVideo = v;
+                    v.muted = !soundEnabled;
+                    v.currentTime = 0;
+                    v.play().catch(()=>{});
+                    updateMuteVisibility(v);
+                } else {
+                    updateMuteVisibility(e.target.querySelector('img'));
+                }
+            }
+        });
+    },{threshold:[0.75]});
+
+    document.querySelectorAll('.fs-post').forEach(p=>observer.observe(p));
+}
+
+/* ===== MAIN PAGE POSTS CLICK ===== */
+function bindMainPosts(){
+    const mainContainer = document.getElementById('posts-container');
+    const mainFiltersContainer = document.getElementById('post-filter');
+
+    mainContainer.querySelectorAll('.post-card').forEach(card=>{
+        card.addEventListener('click', ()=>{
+            const activeFilters = Array.from(mainFiltersContainer.querySelectorAll('.filter-box.active'))
+                .map(f => f.dataset.filter)
+                .filter(f => f !== 'all');
+
+            const allPosts = Array.from(mainContainer.querySelectorAll('.post-card')).slice(0, 10);
+            const postsToShow = activeFilters.length ? allPosts.filter(p=>activeFilters.includes(p.dataset.type)) : allPosts;
+
+            const startIndex = postsToShow.findIndex(p=>p.isSameNode(card));
+            if(startIndex === -1) return;
+
+            fs.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            buildFS(startIndex, postsToShow);
+        });
+    });
+}
+
+/* ===== POPUP POSTS CLICK ===== */
+function bindPopupPosts(){
+    const popupContainer = document.querySelector('.popup-posts');
+    const popupFilters = document.querySelectorAll('.popup-filter');
+
+    if(!popupContainer) return;
+
+    popupContainer.querySelectorAll('.post-card').forEach(card=>{
+        card.addEventListener('click', ()=>{
+            const activeFilters = Array.from(popupFilters)
+                .filter(f => f.classList.contains('active') && f.dataset.filter !== 'all')
+                .map(f => f.dataset.filter);
+
+            const allPosts = Array.from(popupContainer.querySelectorAll('.post-card'));
+            const postsToShow = activeFilters.length ? allPosts.filter(p=>activeFilters.includes(p.dataset.type)) : allPosts;
+
+            const startIndex = postsToShow.findIndex(p=>p.isSameNode(card));
+            if(startIndex === -1) return;
+
+            fs.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            buildFS(startIndex, postsToShow);
+        });
+    });
+}
+
+/* ===== INITIALIZE ===== */
+bindMainPosts();
+bindPopupPosts();
+
+/* ===== UNIVERSAL MUTE ===== */
+fsMute.addEventListener('click', ()=>{
+    soundEnabled = !soundEnabled;
+    updateSound();
+});
+
+/* ===== CLOSE ===== */
+fsClose.onclick = ()=>{
+    pauseVideo();
+    observer?.disconnect();
+    fs.style.display = 'none';
+    soundEnabled = false;
+    updateSound();
+    document.body.style.overflow='auto';
+};
+/* ================= MOBILE INSTAGRAM DESCRIPTION ================= */
+
+const fullDescBox = document.querySelector('.fs-full-desc');
+const fullDescText = document.querySelector('.fs-full-desc-text');
+
+document.addEventListener('click', function(e){
+
+    // OPEN FULL DESCRIPTION
+    if(e.target.classList.contains('fs-more-btn')){
+        fullDescText.textContent = fsDesc.textContent;
+        fullDescBox.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+
+    // CLOSE FULL DESCRIPTION
+    if(e.target.classList.contains('fs-less-btn') || e.target === fullDescBox){
+        fullDescBox.style.display = 'none';
+        document.body.style.overflow = 'hidden'; // keep reels locked
+    }
+
+});
+const moreBtnWrap = document.querySelector('.fs-mobile-more');
+const moreBtn = document.querySelector('.fs-more-btn');
+
+setTimeout(()=>{
+    const isOverflowing = fsDesc.scrollHeight > fsDesc.clientHeight;
+    moreBtnWrap.style.display = isOverflowing ? 'block' : 'none';
+}, 50);
+</script>
+
+<!-- About Section-->
+<style>
+
+.about-section{
+    padding:80px 60px;
+    background:#f5f1eb; /* mushroom white */
+    color:#1a1a1a;
+}
+
+.about-top{
+    display:flex;
+    gap:20px;
+    align-items:flex-start;
+    margin-bottom:30px;
+}
+
+.about-photo img{
+    width:150px;
+    height:150px;
+    object-fit:cover;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+.about-info p{
+    font-size:22px;
+    line-height:1.8;
+    margin:8px 0;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .about-top{
+        flex-direction:column;
+    }
+
+    .about-photo img{
+        width:100%;
+        height:auto;
+    }
+}
+
+.about-row{
+    max-width:800px;
+}
+
+.about-row p{
+    font-size:18px;
+    line-height:1.8;
+    margin:10px 0;
+}
+
+.about-desc{
+    margin-top:25px;
+    font-size:20px;
+    line-height:1.9;
+    color:#333;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .about-section{
+        padding:60px 25px;
+    }
+}
+</style>
+
+
+<!-- ===== ABOUT SECTION ===== -->
+<section id="about" class="about-section">
+
+    <!-- HEADING -->
+    <h2 style="
+        font-family:'Cormorant Garamond',serif;
+        font-size:50px;
+        margin-bottom:40px;
+    ">
+        ABOUT
+    </h2>
+
+    <!-- TOP ROW -->
+    <div class="about-top">
+
+        <!-- LEFT : PHOTO -->
+        <div class="about-photo">
+            {% if photographer_photo %}
+            <img src="{{ url_for('uploaded_files', filename=photographer_photo) }}">
+            {% endif %}
+        </div>
+
+        <!-- RIGHT : DETAILS -->
+        <div class="about-info">
+            <p><b>Name:</b> {{ about.name }}</p>
+
+            <p>
+                <b>DOB:</b> {{ about.dob }}
+                &nbsp;&nbsp;|&nbsp;&nbsp;
+                <b>Age:</b> {{ about.age }}
+            </p>
+
+            <p><b>Experience:</b> {{ about.experience }}</p>
+        </div>
+
+    </div>
+
+    <!-- DESCRIPTION (NO HEADING) -->
+    <div class="about-desc">
+        {{ about.description | safe }}
+    </div>
+
+</section>
+
+
+<!-- ---------- CONTACT SECTION ---------- -->
+<section id="contact" class="about-section">
+    <!-- HEADING -->
+    <h2 style="font-family:'Cormorant Garamond', serif; font-size:50px; margin-bottom:40px; text-align:left;">
+        CONTACT
+    </h2>
+
+    <!-- CONTACT ITEMS -->
+    <div class="about-row" style="display:flex; flex-wrap:wrap; gap:30px;">
+        {% for c in contacts %}
+        <div style="display:flex; align-items:center; gap:15px; font-family:'Poppins', sans-serif; font-size:18px; color:#333;">
+            
+            <!-- PLATFORM LOGO -->
+            {% if c.logo %}
+            <img src="{{ url_for('uploaded_files', filename=c.logo) }}" 
+                 alt="{{ c.platformname }} logo" 
+                 style="height:24px; width:auto; display:block;">
+            {% endif %}
+            
+            <!-- DETAILS / LINK -->
+            {% if c.link %}
+            <a href="{{ c.link }}" target="_blank" style="text-decoration:none; color:#333;">
+                {{ c.details }}
+            </a>
+            {% else %}
+            <span>{{ c.details }}</span>
+            {% endif %}
+            
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<style>
+
+/* ===== SUPPORT SECTION ===== */
+.support-section {
+    background: #1C2431;
+    inset: 20px;
+    padding: 60px 80px;
+    text-align: left;   /* 🔥 LEFT ALIGN */
+}
+
+
+.support-title {
+    color: #ffffff;
+    text-align: left;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 50px;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+}
+
+/* INPUT BOX */
+.support-box {
+    max-width: 500px;
+    margin: 0 0 20px 0;   /* 🔥 LEFT */
+}
+
+.support-box input,
+.support-box textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background: #f5f1eb; /* Mushroom */
+    border: none;
+    color: #1d242f;
+    font-size: 15px;
+    outline: none;
+    border-radius: 6px;
+}
+
+.support-box input::placeholder,
+.support-box textarea::placeholder {
+    color: #000000;
+}
+
+/* SEND BUTTON */
+#sendBtn {
+    margin-top: 10px;
+    display: inline-block;
+    padding: 12px 40px;
+    background: #f5f1eb;
+    color: #000000;
+    border: none;
+    border-radius: 6px;
+    cursor: not-allowed;
+    transition: 0.3s;
+}
+
+#sendBtn.active {
+    background: #05f725;
+    color: #000000;
+    cursor: pointer;
+}
+
+/* SUCCESS MESSAGE */
+#supportMsg {
+    margin-top: 15px;
+    color: #2ecb6c;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .support-section {
+        padding: 40px 20px;
+    }
+
+    .support-box {
+        max-width: 100%;
+    }
+}
+
+</style>
+
+<!-- ===== SUPPORT SECTION ===== -->
+<section id="support" class="support-section">
+    <h2 class="support-title">SUPPORT</h2>
+
+    <form id="supportForm">
+        <!-- SUBJECT -->
+        <div class="support-box">
+            <input
+                type="text"
+                id="subject"
+                name="subject"
+                placeholder="Enter Subject"
+                required
+            >
+        </div>
+
+        <!-- PROBLEM -->
+        <div class="support-box">
+            <textarea
+                id="problem"
+                name="problem"
+                placeholder="Describe your problem"
+                rows="5"
+                required
+            ></textarea>
+        </div>
+
+        <!-- SEND BUTTON -->
+        <button type="submit" id="sendBtn" disabled>
+            Send
+        </button>
+
+        <!-- STATUS MESSAGE -->
+        <p id="supportMsg"></p>
+    </form>
+</section>
+
+<script>
+const subjectInput = document.getElementById("subject");
+const problemInput = document.getElementById("problem");
+const sendBtn = document.getElementById("sendBtn");
+const supportMsg = document.getElementById("supportMsg");
+
+function checkInputs() {
+    if (subjectInput.value.trim() && problemInput.value.trim()) {
+        sendBtn.classList.add("active");
+        sendBtn.disabled = false;
+    } else {
+        sendBtn.classList.remove("active");
+        sendBtn.disabled = true;
+    }
+}
+
+subjectInput.addEventListener("input", checkInputs);
+problemInput.addEventListener("input", checkInputs);
+
+document.getElementById("supportForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    fetch("/send-support", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            subject: subjectInput.value,
+            problem: problemInput.value
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        supportMsg.innerText = "Send Successfully";
+        subjectInput.value = "";
+        problemInput.value = "";
+        checkInputs();
+    });
+});
+</script>
+
+<style>
+/* ===== QUICK LINKS BELOW SUPPORT ===== */
+.quick-links {
+    background: #1C2431; /* Same as Support (SW Naval) */
+    padding: 20px 80px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.quick-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 400;
+    width: fit-content;
+    transition: 0.3s;
+}
+
+.quick-links a:hover {
+    color: #f5f1eb; /* Mushroom */
+    transform: translateX(5px);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .quick-links {
+        padding: 20px;
+    }
+}
+
+</style>
+
+<!-- ===== QUICK NAV LINKS ===== -->
+<section class="quick-links">
+    <a href="#portfolio">Portfolio</a>
+    <a href="#post">Post</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="javascript:void(0)" onclick="openDeveloper()">Developer</a>
+
+</section>
+
+
+<style>
+/* ===== DEVELOPER POPUP ===== */
+.developer-popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.developer-card {
+    background: #f5f1eb;
+    width: 90%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 10px;
+    position: relative;
+}
+
+.close-btn {
+    position: sticky;
+    top: 10px;
+    float: right;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 10000;
+}
+
+
+.developer-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    margin-bottom: 25px;
+}
+
+/* TOP ROW */
+.developer-top {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+/* PHOTO */
+.dev-photo {
+    width: 220px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* RIGHT INFO */
+.developer-info {
+    flex: 1;
+    min-width: 250px;
+}
+
+/* DESCRIPTION FULL WIDTH */
+.dev-desc {
+    margin-top: 25px;
+    line-height: 1.7;
+    text-align: justify;
+}
+
+/* CONTACTS */
+.developer-contacts {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+
+.developer-contacts a {
+    color: #000;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .developer-top {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .developer-info {
+        text-align: center;
+    }
+}
+</style>
+
+<div id="developerPopup" class="developer-popup">
+    <div class="developer-card">
+
+        <span class="close-btn" onclick="closeDeveloper()">✕</span>
+
+        <h2>Developer Information</h2>
+
+        <!-- TOP ROW -->
+        <div class="developer-top">
+            <!-- LEFT PHOTO -->
+            <img src="{{ url_for('static', filename='dev.png') }}" class="dev-photo" alt="Developer">
+
+            <!-- RIGHT BASIC INFO -->
+            <div class="developer-info">
+                <p><strong>Name:</strong> Prashant F. Nagpure</p>
+                <p><strong>Role:</strong> Data Analyst | Data Science Student | Web Developer</p>
+                <p><strong>Age:</strong> <span id="devAge"></span></p>
+            </div>
+        </div>
+
+        <!-- DESCRIPTION (PHOTO KE NICHE SE START) -->
+        <p class="dev-desc">
+I am a Certified Data Analyst from Edutech Pvt. Ltd., Noida, and currently a Data Science student with a strong passion for technology and problem-solving. Along with data analytics, I have a deep interest in modern, UI-focused website development, and I genuinely enjoy building visually appealing, responsive, and user-friendly websites.<br><br>
+
+I have 6 months of hands-on experience as a Data Analyst Intern at GV Cloud Secure Pvt. Ltd., where I worked with real-world datasets, performed data cleaning, analysis, and visualization, and supported data-driven decision-making. Over the past 1.5 years, I have been consistently learning and working in the fields of data analytics, data science, and web development, which has helped me build a strong technical foundation.<br><br>
+
+I am comfortable creating any type of website, including portfolio websites, business websites, dashboards, and custom solutions, with a strong focus on modern UI/UX design and performance. I enjoy combining data insights with clean design to deliver impactful digital solutions.<br><br>
+
+I am highly motivated, detail-oriented, and always eager to learn new tools and technologies. If you are looking for someone who can handle data analysis as well as professional website development, feel free to contact me using any of the details provided below. I would be happy to collaborate and help bring your ideas to life.
+        </p>
+
+        <!-- CONTACTS -->
+        <div class="developer-contacts">
+            <a href="https://wa.me/qr/Q4FEXJ7JGTRNM1" target="_blank">📱 +91-7378551388</a>
+            <a href="tel:+917378551388">📞 +91-7378551388</a>
+            <a href="mailto:nagpureprashant1432@gmail.com">✉️ nagpureprashant1432@gmail.com</a>
+            <a href="https://www.linkedin.com/in/prashant-nagpure-976b97398" target="_blank">🔗 Prashant Nagpure</a>
+        </div>
+
+    </div>
+</div>
+
+
+<script>
+function openDeveloper() {
+    document.getElementById("developerPopup").style.display = "flex";
+}
+
+function closeDeveloper() {
+    document.getElementById("developerPopup").style.display = "none";
+}
+
+/* AGE FROM DOB */
+(function(){
+    const dob = new Date("2006-09-04");
+    const today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    const m = today.getMonth() - dob.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+        age--;
+    }
+    document.getElementById("devAge").innerText = age;
+})();
+</script>
+
+<style>
+/* ===== MR RAJ PORTRAITURE SECTION ===== */
+.brand-intro {
+    background: #1C2431; /* Same theme background */
+    padding: 30px 80px 50px;
+    color: #f5f1eb;
+}
+
+.brand-intro h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.brand-intro ul {
+    list-style: disc;
+    padding-left: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .brand-intro {
+        padding: 25px 20px 40px;
+    }
+
+    .brand-intro h2 {
+        font-size: 26px;
+    }
+
+    .brand-intro ul {
+        font-size: 15px;
+    }
+}
+</style>
+
+<!-- ===== MR RAJ PORTRAITURE SECTION ===== -->
+<section class="brand-intro">
+    <h2>MR RAJ PORTRAITURE</h2>
+    <ul>
+        <li>Turning moments into timeless stories.</li>
+        <li>Capturing emotions, not just images.</li>
+        <li>Where creativity meets technology.</li>
+        <li>Crafted for photographers who dream big.</li>
+        <li>Professional tools for professional photography.</li>
+    </ul>
+</section>
+
+
+<style>
+/* ===== FOOTER SECTION ===== */
+.footer-section {
+    background: #1C2431; /* same as Support (SW Naval) */
+    padding: 30px 15px 40px;
+    text-align: center;
+}
+
+.footer-text {
+    color: #ffffff;
+    font-size: 14px;
+    margin: 0 0 6px;
+    letter-spacing: 0.5px;
+}
+
+.footer-dev {
+    color: #ffffff;
+    font-size: 13px;
+    margin: 0;
+    opacity: 0.85;
+}
+
+</style>
+
+<!-- ===== FOOTER / COPYRIGHT ===== -->
+<section class="footer-section">
+    <p class="footer-text">
+        © 2026 MR RAJ PORTRAITURE®. All rights reserved
+    </p>
+    <p class="footer-dev">
+        Developer Prashant Nagpure
+    </p>
+</section>
+
+</body>
+</html>

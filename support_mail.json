@@ -1,0 +1,7 @@
+{
+  "smtp_server": "smtp.gmail.com",
+  "smtp_port": 587,
+  "sender_email": "shopkeeperindian@gmail.com",
+  "app_password": "ofoy vbnw fjrs vild",
+  "receiver_email": "exammate.24.7@gmail.com"
+}
